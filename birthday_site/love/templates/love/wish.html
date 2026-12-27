@@ -1,0 +1,268 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>{{ site.wish_eyebrow|default:"Happy Birthday" }}, {{ site.partner_name|default:"my love" }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'love/css/style.css' %}">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="wish-body">
+
+<a class="lock-btn" href="{% url 'lock' %}" title="Lock and go back to the password page">
+  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h8V8a4 4 0 1 0-8 0v2z" fill="currentColor"/></svg>
+  <span>Lock</span>
+</a>
+
+<!-- ================= HERO: text left, heart tree right ================= -->
+<header class="wish-hero">
+  <div class="hearts" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+
+    <div class="hero-text">
+      {% if site.cover_image %}
+      <div class="arch arch-hero">
+        <img src="{{ site.cover_image.url }}" alt="{{ site.partner_name }}">
+      </div>
+      {% endif %}
+
+      <b><p class="hb-title">{{ site.wish_eyebrow|default:"Happy Birthday" }}</p></b>
+      {% comment %} <h1 class="wish-title">{{ site.wish_title|default:"Prinsuu" }}</h1> {% endcomment %}
+      <p class="wish-name">{{ site.partner_name|default:"Prinsuu,❤️" }}</p>
+      {% if site.wish_intro %}<p class="wish-intro">{{ site.wish_intro }}</p>{% endif %}
+    </div>
+
+    <div class="hero-tree">
+      <div class="tree" id="tree" aria-hidden="true">
+        <div class="tree-glow"></div>
+        <div class="ground"></div>
+        <svg class="trunk" viewBox="0 0 100 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="bark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffb3c4"/>
+              <stop offset="1" stop-color="#e0708f"/>
+            </linearGradient>
+          </defs>
+          <path class="branch" pathLength="100" d="M50 64 C42 52 32 44 22 30"/>
+          <path class="branch" pathLength="100" d="M50 58 C58 48 68 40 78 26"/>
+          <path class="branch" pathLength="100" d="M50 46 L50 16"/>
+          <path class="bark" d="M38 120 C42 96 45 70 46 38 L54 38 C55 70 58 96 62 120 Z" fill="url(#bark)"/>
+        </svg>
+        <div class="canopy" id="canopy"></div>
+      </div>
+      <p class="tree-caption">our love keeps growing</p>
+    </div>
+
+  </div>
+
+  <a href="#vows" class="scroll-cue" aria-label="Keep scrolling">&darr;</a>
+</header>
+
+<!-- ================= LOVE · HONESTY · FOREVER · FUTURE ================= -->
+<section class="vows" id="vows">
+  <p class="eyebrow reveal">what I promise you</p>
+  <h2 class="vows-title reveal">Now, always, and beyond</h2>
+
+  <div class="vow-grid">
+
+    <article class="vow reveal">
+      <svg class="vow-icon vi-love" viewBox="0 0 64 64" aria-hidden="true">
+        <circle class="ring r1" cx="32" cy="32" r="22"/>
+        <circle class="ring r2" cx="32" cy="32" r="22"/>
+        <path class="core" d="M32 50C16 39 12 31 12 25a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 6-4 14-20 25z"/>
+      </svg>
+      <h3>Love</h3>
+      <p>Every day with you is my favorite day. My love for you grows quietly and loudly, all at once.</p>
+    </article>
+
+    <article class="vow reveal">
+      <svg class="vow-icon vi-honest" viewBox="0 0 64 64" aria-hidden="true">
+        <polygon class="gem" points="18,14 46,14 56,26 32,54 8,26"/>
+        <polyline class="facet" points="8,26 56,26"/>
+        <polyline class="facet" points="18,14 24,26 32,54 40,26 46,14"/>
+        <polyline class="facet" points="24,26 32,14 40,26"/>
+        <path class="spark" d="M54 4l1.5 4.5L60 10l-4.5 1.5L54 16l-1.5-4.5L48 10l4.5-1.5z"/>
+      </svg>
+      <h3>Honesty</h3>
+      <p>I will always tell you the truth, share my fears, and never hide my heart from you.</p>
+    </article>
+
+    <article class="vow reveal">
+      <svg class="vow-icon vi-forever" viewBox="0 0 64 64" aria-hidden="true">
+        <path class="track" pathLength="100" d="M14 32C14 18 28 18 32 32C36 46 50 46 50 32C50 18 36 18 32 32C28 46 14 46 14 32Z"/>
+        <path class="flow"  pathLength="100" d="M14 32C14 18 28 18 32 32C36 46 50 46 50 32C50 18 36 18 32 32C28 46 14 46 14 32Z"/>
+        <path class="flow flow2" pathLength="100" d="M14 32C14 18 28 18 32 32C36 46 50 46 50 32C50 18 36 18 32 32C28 46 14 46 14 32Z"/>
+      </svg>
+      <h3>Forever</h3>
+      <p>Not just today, not just this year. I choose you in every tomorrow, again and again.</p>
+    </article>
+
+    <article class="vow reveal">
+      <svg class="vow-icon vi-future" viewBox="0 0 64 64" aria-hidden="true">
+        <g class="ringgrp">
+          <circle class="band" cx="32" cy="42" r="14"/>
+          <polygon class="stone" points="26,16 38,16 42,21 32,30 22,21"/>
+        </g>
+        <path class="spark s1" d="M12 6l1.5 4.5L18 12l-4.5 1.5L12 18l-1.5-4.5L6 12l4.5-1.5z"/>
+        <g transform="translate(40 4) scale(.7)"><path class="spark s2" d="M12 6l1.5 4.5L18 12l-4.5 1.5L12 18l-1.5-4.5L6 12l4.5-1.5z"/></g>
+      </svg>
+      <h3>Future</h3>
+      <p>Our home, our laughter, our little adventures. I can&rsquo;t wait to build all of it with you.</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= THE LONG WISH ================= -->
+<main id="story" class="story">
+  {% for s in sections %}
+  <section class="chapter{% if s.image %} has-image{% if forloop.counter|divisibleby:2 %} flip{% endif %}{% endif %}{% if forloop.first %} first{% endif %} reveal">
+    {% if s.image %}
+    <figure class="chapter-photo">
+      <div class="arch"><img src="{{ s.image.url }}" alt="{{ s.caption|default:s.heading|default:'Our memory' }}" loading="lazy"></div>
+      {% if s.caption %}<figcaption>{{ s.caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+
+    <div class="chapter-text">
+      {% if s.heading %}<h2>{{ s.heading }}</h2>{% endif %}
+      {{ s.text|linebreaks }}
+    </div>
+  </section>
+
+  {% if not forloop.last %}
+  <div class="ornament reveal" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 13z" fill="currentColor"/></svg><span></span></div>
+  {% endif %}
+  {% empty %}
+  {% comment %} <p class="empty">Your chapters will appear here. Add them in the admin under &ldquo;Wish sections&rdquo;.</p> {% endcomment %}
+  {% endfor %}
+</main>
+
+<!-- ================= MOMENTS IN TIME (photo grid, message on hover) ================= -->
+<section class="moments" id="moments">
+  <canvas class="moments-bg" aria-hidden="true"></canvas>
+  <p class="eyebrow moments-kicker reveal">this is for you</p>
+  <h2 class="moments-title reveal">Moments in Time</h2>
+
+  <div class="moments-grid">
+    {% for p in photos %}
+    <figure class="moment reveal" tabindex="0">
+      <img src="{{ p.url }}" alt="{{ p.caption|default:'Our memory' }}" loading="lazy" decoding="async">
+      <figcaption class="moment-text"><span>{{ p.caption|default:"Our memories are forever ✨" }}</span></figcaption>
+    </figure>
+    {% empty %}
+    {% comment %}Shown only until you add photos in the admin under "Memory photos".{% endcomment %}
+    <figure class="moment reveal" tabindex="0"><div class="ph"><svg viewBox="0 0 24 24"><path d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 13z" fill="currentColor"/></svg><span>your photo</span></div><figcaption class="moment-text"><span>Our memories are forever ✨</span></figcaption></figure>
+    <figure class="moment reveal" tabindex="0"><div class="ph"><svg viewBox="0 0 24 24"><path d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 13z" fill="currentColor"/></svg><span>your photo</span></div><figcaption class="moment-text"><span>my favourite day</span></figcaption></figure>
+    <figure class="moment reveal" tabindex="0"><div class="ph"><svg viewBox="0 0 24 24"><path d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 13z" fill="currentColor"/></svg><span>your photo</span></div><figcaption class="moment-text"><span>us, always</span></figcaption></figure>
+    <figure class="moment reveal" tabindex="0"><div class="ph"><svg viewBox="0 0 24 24"><path d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 13z" fill="currentColor"/></svg><span>your photo</span></div><figcaption class="moment-text"><span>that smile</span></figcaption></figure>
+    <figure class="moment reveal" tabindex="0"><div class="ph"><svg viewBox="0 0 24 24"><path d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 13z" fill="currentColor"/></svg><span>your photo</span></div><figcaption class="moment-text"><span>our adventure</span></figcaption></figure>
+    <figure class="moment reveal" tabindex="0"><div class="ph"><svg viewBox="0 0 24 24"><path d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 13z" fill="currentColor"/></svg><span>your photo</span></div><figcaption class="moment-text"><span>forever yours</span></figcaption></figure>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ================= STRING CONFESSION (hanging love-text strings) ================= -->
+{% comment %} <section class="confession" id="confession" data-text="{{ site.confession_text|default:'I Love You My Sweetheart' }}">
+  <p class="eyebrow reveal">a little confession</p>
+  <h2 class="confession-title reveal">String Confession &#128150;</h2>
+  <div class="confession-stage reveal">
+    <canvas role="img" aria-label="Strings of love words swaying like a curtain"></canvas>
+  </div>
+  <p class="confession-hint">move your cursor through the strings</p>
+</section> {% endcomment %}
+
+<!-- ================= FLOWER TEASER (opens a small pop-up) ================= -->
+<section class="bloom-teaser" id="bloom-teaser">
+  <p class="eyebrow reveal">one more thing</p>
+  <h2 class="bloom-teaser-title reveal">A flower made of &ldquo;I love you&rdquo;</h2>
+  <p class="bloom-teaser-text reveal">Every petal is written in a different language. Open it and watch it bloom just for you.</p>
+  <button class="bloom-open reveal" id="bloom-open" type="button" aria-haspopup="dialog">
+    <span aria-hidden="true">&#10047;</span> Open the flower
+  </button>
+  <p class="closing-sign">&mdash; {{ site.your_name|default:"Forever yours" }}</p>
+</section>
+
+<!-- ================= CLOSING ================= -->
+{% comment %} <footer class="closing">
+  <div class="hearts" data-count="14" aria-hidden="true"></div>
+  <div class="closing-inner reveal">
+    <p class="closing-text">{{ site.closing_message|default:"Happy Birthday, my love. Here's to forever."|linebreaksbr }}</p>
+    <p class="closing-sign">&mdash; {{ site.your_name|default:"Forever yours" }}</p>
+  </div>
+  <a class="lock-link" href="{% url 'lock' %}">lock this page</a>
+</footer> {% endcomment %}
+
+<!-- flower pop-up -->
+<div class="bloom" id="bloom" hidden role="dialog" aria-modal="true" aria-labelledby="bloom-heading">
+  <div class="bloom-backdrop" data-bloom-close></div>
+  <div class="bloom-card">
+    <button class="bloom-close" type="button" data-bloom-close aria-label="Close">&times;</button>
+    <h2 class="bloom-title" id="bloom-heading">I love you</h2>
+    <p class="bloom-sub">in every language</p>
+
+    <div class="bloom-stage">
+      <canvas role="img" aria-label="A flower whose petals are made of the words I love you in many languages, slowly blooming"></canvas>
+    </div>
+
+    <div class="bloom-stages" aria-hidden="true">
+      <span>stem</span><span>bud</span><span>bloom</span><span>quote</span>
+    </div>
+
+    <div class="bloom-spot" id="bloom-spot" aria-live="off">
+      <p class="bloom-spot-text" lang="en">I love you</p>
+      <p class="bloom-spot-lang">English</p>
+    </div>
+
+    <p class="bloom-quote">{{ site.bloom_quote|default:"I wrote &ldquo;I love you&rdquo; in a hundred languages, and every one still falls short of how much I love you." }}</p>
+
+    <div class="bloom-actions">
+      <button class="bloom-replay" type="button" data-bloom-replay>&#8635; watch again</button>
+      <button class="bloom-replay" type="button" id="bloom-langs-toggle" aria-expanded="false" aria-controls="bloom-langs">see all languages</button>
+    </div>
+    <ul class="bloom-langs" id="bloom-langs" hidden></ul>
+  </div>
+</div>
+
+<!-- photo viewer -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+  <img alt="">
+  <p></p>
+</div>
+
+{% if site.song %}
+<div class="song">
+  <audio id="song" src="{{ site.song.url }}" loop></audio>
+  <button id="song-btn" type="button" aria-pressed="false">&#9835; <span>{{ site.song_title|default:"play our song" }}</span></button>
+</div>
+{% endif %}
+
+
+
+
+<!-- GO TO OUR MEMORIES -->
+
+
+<!-- GO TO OUR MEMORIES -->
+<div class="memories-navigation">
+    <a href="{% url 'memories' %}" class="memories-btn">
+        <span class="heart-icon">❤️</span>
+        <span>Explore Our LOVEFLIX</span>
+        <span class="play-icon">▶</span>
+    </a>
+</div>
+
+
+
+
+<script src="{% static 'love/js/script.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Love Story ❤️</title>
+
+    <link rel="stylesheet" href="{% static 'love/css/memories.css' %}">
+
+</head>
+
+<body data-images="{% static 'love/memories/' %}"
+        data-videos="{% static 'love/videos/' %}"
+        >
+
+    <!-- PROFILE SELECTION -->
+
+    <section class="profile-screen" id="profileScreen">
+
+        <div class="netflix-logo">LOVEFLIX</div>
+
+        <h1>Who's watching?</h1>
+
+        <p class="profile-subtitle">
+            A little world made just for us ❤️
+        </p>
+
+        <div class="profiles">
+
+            <div class="profile" data-profile="him">
+
+                <div class="profile-image him">
+                    <span>P</span>
+                </div>
+
+                <p>My Favourite Person</p>
+
+            </div>
+
+            <div class="profile" data-profile="you">
+
+                <div class="profile-image you">
+                    <span>V</span>
+                </div>
+
+                <p>Your Favourite Person</p>
+
+            </div>
+
+        </div>
+
+        <p class="profile-footer">
+            Every love story is beautiful, but ours is my favourite.
+        </p>
+
+    </section>
+
+
+    <!-- MAIN WEBSITE -->
+
+    <main class="main-screen hidden" id="mainScreen">
+
+        <!-- NAVBAR -->
+
+        <nav class="navbar">
+
+            <div class="logo">LOVEFLIX</div>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#memories">Memories</a>
+                <a href="#about">Our Story</a>
+            </div>
+
+            <button class="profile-small" id="changeProfile">
+                ❤️
+            </button>
+
+        </nav>
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="featured-label">
+                    ORIGINAL LOVE STORY
+                </span>
+
+                <h1>Our Forever Story</h1>
+
+                <div class="hero-meta">
+                    <span>❤️ Romance</span>
+                    <span>Our Memories</span>
+                    <span>Forever</span>
+                </div>
+
+                <p class="hero-description">
+
+                    From the first beautiful moment to all the
+                    memories we have created together.
+
+                    This isn't just a collection of photographs.
+                    This is our story, our happiness, and our forever.
+
+                </p>
+
+                <button class="watch-button" id="startWatching">
+                    ▶ Start Our Story
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- MEMORY COLLECTIONS -->
+
+        <section class="memories-section" id="memories">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">
+                        OUR JOURNEY
+                    </span>
+
+                    <h2>Every moment, a little forever.</h2>
+                </div>
+
+            </div>
+
+
+            <!-- 2 MONTHS -->
+
+            <div class="collection">
+
+                <div class="collection-heading">
+
+                    <h2>02 Months Together ❤️</h2>
+
+                    <span>Where our beautiful story began</span>
+
+                </div>
+
+                <div class="memory-row" id="month2"></div>
+
+            </div>
+
+
+            <!-- 4 MONTHS -->
+
+            <div class="collection">
+
+                <div class="collection-heading">
+
+                    <h2>04 Months Together 💗</h2>
+
+                    <span>Getting closer, loving deeper</span>
+
+                </div>
+
+                <div class="memory-row" id="month4"></div>
+
+            </div>
+
+
+            <!-- 6 MONTHS -->
+
+            <div class="collection">
+
+                <div class="collection-heading">
+
+                    <h2>06 Months Together 💍</h2>
+
+                    <span>More memories, more reasons to smile</span>
+
+                </div>
+
+                <div class="memory-row" id="month6"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- OUR STORY -->
+
+        <section class="about-section" id="about">
+
+            <span class="section-label">OUR LITTLE UNIVERSE</span>
+
+            <h2>Not just memories. It's us.</h2>
+
+            <p>
+
+                Every photograph has a story.
+                Every smile has a reason.
+                Every moment with you becomes something
+                I want to remember forever.
+
+            </p>
+
+            <h3>And the best part?</h3>
+
+            <h2 class="forever-text">
+                Our story is still being written. ❤️
+            </h2>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>Made with endless love ❤️</p>
+
+            <p>Just for you, my favourite person.</p>
+
+            <button id="backToTop">Back to top ↑</button>
+
+        </footer>
+
+    </main>
+
+    
+<!-- MEMORY DETAIL MODAL -->
+
+<div class="memory-modal hidden" id="memoryModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" id="closeModal">
+            ✕
+        </button>
+
+        <div class="modal-details">
+
+            <span id="modalMonth" class="section-label"></span>
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalDate"></p>
+
+            <p id="modalMessage"></p>
+
+            <p class="modal-love">
+                A memory I will always keep close. ❤️
+            </p>
+
+        </div>
+
+        <!-- ALL EPISODE PHOTOS AND VIDEOS -->
+
+        <div class="modal-gallery" id="modalGallery"></div>
+
+    </div>
+
+</div>
+
+
+
+    <!-- FLOATING HEARTS -->
+
+    <div class="heart-container" id="heartContainer"></div>
+
+
+    <script src="{% static 'love/js/memories.js' %}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,78 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>❤️ Happy {{ site.partner_name|default:"Birthday" }} ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'love/css/style.css' %}">
+</head>
+<body class="gate-body">
+
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+<div class="hearts" aria-hidden="true"></div>
+
+<main class="gate">
+  <div class="gate-card{% if error %} shake{% endif %}">
+
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="40" height="40">
+        <defs>
+          <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f6b3c3"/>
+            <stop offset="1" stop-color="#d4457a"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#hg)" d="M16 29C5 21 2 15 2 10.5 2 6.4 5.2 3.5 9 3.5c2.9 0 5.2 1.6 7 4.2 1.8-2.6 4.1-4.2 7-4.2 3.8 0 7 2.9 7 7C30 15 27 21 16 29z"/>
+      </svg>
+    </div>
+
+    <p class="gate-eyebrow">a surprise for</p>
+    <p class="gate-name">{{ site.partner_name|default:"My Love" }}</p>
+    <h1>{{ site.gate_title|default:"Something special is waiting for you" }}</h1>
+
+    <div class="divider" aria-hidden="true"><span></span>&#9829;<span></span></div>
+
+    <form method="post" autocomplete="off" class="vault" id="vault">
+      {% csrf_token %}
+      <input type="hidden" name="password" id="password">
+
+      <p class="vault-label">Enter the secret date</p>
+
+      <div class="code-row" role="group" aria-label="Secret date, day and month">
+        <div class="code-group">
+          <div class="code-boxes">
+            <input class="code-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" placeholder=" " aria-label="Day, first digit" autofocus>
+            <input class="code-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" placeholder=" " aria-label="Day, second digit">
+          </div>
+          <small>day</small>
+        </div>
+
+        <span class="code-slash" aria-hidden="true">/</span>
+
+        <div class="code-group">
+          <div class="code-boxes">
+            <input class="code-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" placeholder=" " aria-label="Month, first digit">
+            <input class="code-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" placeholder=" " aria-label="Month, second digit">
+          </div>
+          <small>month</small>
+        </div>
+      </div>
+
+      {% if error %}<p class="gate-error" id="err" role="alert">That&rsquo;s not it &mdash; think of our special day and try again.</p>{% endif %}
+
+      <button type="submit" class="pw-submit">Open my gift &nbsp;&#9829;</button>
+    </form>
+
+    <p class="gate-hint" id="hint">{{ site.gate_hint|default:"Hint: the day you were born (DD/MM)" }}</p>
+    {% if unlocked %}<a class="gate-continue" href="{% url 'wish' %}">Already opened? Continue &rarr;</a>{% endif %}
+  </div>
+</main>
+
+<script src="{% static 'love/js/script.js' %}"></script>
+</body>
+</html>
